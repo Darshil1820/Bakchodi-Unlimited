@@ -48,3 +48,13 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+      - name: Verify published Vite entry
+        env:
+          PAGES_URL: ${{ steps.deployment.outputs.page_url }}
+        run: |
+          html="$(curl --fail --silent --show-error "$PAGES_URL")"
+          echo "$html" | grep -Eq 'src="[^"]*/assets/index-[^"]+\.js"'
+          if echo "$html" | grep -q 'src/main.tsx'; then
+            echo "Published HTML still references the Vite source entry. Check Pages source configuration."
+            exit 1
+          fi
