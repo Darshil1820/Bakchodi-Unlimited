@@ -13,7 +13,7 @@ A responsive three-page React website with nickname matching, seven themed museu
 
 ## Deploy to GitHub Pages
 
-The repository includes a GitHub Actions deployment workflow. In the repository's **Settings → Pages**, set the build and deployment source to **GitHub Actions**. Each push to `main` then builds the Vite site with the repository subpath and deploys `dist/`.
+The repository includes a GitHub Actions deployment workflow. In **Settings → Pages**, set the build and deployment source to **GitHub Actions** (do not select `main` / `/(root)`, which serves the raw Vite source instead of its compiled output). Each push to `main` then builds the Vite site with the repository subpath and deploys `dist/`. The `public/.nojekyll` file disables Jekyll processing for the published bundle.
 
 ## Personalize the experiences
 
