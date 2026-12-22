@@ -17,6 +17,8 @@ export type UserSurpriseConfig = {
   verdict: { heading: string; message: string; encore: string };
 };
 
+const imagesBase = `${import.meta.env.BASE_URL}images`;
+
 // All the lines below are light, fictional fun—not real personality assessments.
 // Keep each person's surprises and secret asset in their own editable configuration.
 export const userSurprises: Record<string, UserSurpriseConfig> = {
@@ -67,7 +69,7 @@ export const userSurprises: Record<string, UserSurpriseConfig> = {
       "Paru ka ‘bas 5 minute’ alag timezone mein chalta hai.",
       "Paru itna mysterious hai ki khud ko bhi apna next move nahi pata.",
     ],
-    secretImage: "/images/paru/secret.webp",
+    secretImage: `${imagesBase}/paru/secret.webp`,
     secretCaption:
       "Paru ka secret exhibit: confidence ka director's cut. Image yahan upload hote hi raaz khul jayega.",
     award: {
@@ -131,7 +133,7 @@ export const userSurprises: Record<string, UserSurpriseConfig> = {
       "Bhadve ka simple answer bhi director's commentary ke saath aata hai.",
       "Bhadve scene solve karne jaata hai aur scene usko committee bana deta hai.",
     ],
-    secretImage: "/images/bhadve/secret.webp",
+    secretImage: `${imagesBase}/bhadve/secret.webp`,
     secretCaption:
       "Bhadve ka classified exhibit abhi sealed hai. Image upload karo, phir inquiry shuru.",
     award: {
@@ -195,7 +197,7 @@ export const userSurprises: Record<string, UserSurpriseConfig> = {
       "Kaluram ka decision-making: meeting khatam, ab meeting ka review meeting.",
       "Kaluram ki future planning 2050 tak set hai; kal ka kya hai, woh kal dekhenge.",
     ],
-    secretImage: "/images/kaluram/secret.webp",
+    secretImage: `${imagesBase}/kaluram/secret.webp`,
     secretCaption:
       "Kaluram ka secret exhibit board approval ke baad hi dikhaya jayega. Image pending hai.",
     award: {
@@ -258,7 +260,7 @@ export const userSurprises: Record<string, UserSurpriseConfig> = {
       "Abhishek mystery solve karne nahi, mystery ko aur mysterious karne aaya hai.",
       "Abhishek ka poker face dekh ke poker ne bhi rules update kar liye.",
     ],
-    secretImage: "/images/abhishek/secret.webp",
+    secretImage: `${imagesBase}/abhishek/secret.webp`,
     secretCaption:
       "Abhishek ka hidden exhibit: naam secret, image abhi bhi secret. Upload pending.",
     award: {
@@ -321,7 +323,7 @@ export const userSurprises: Record<string, UserSurpriseConfig> = {
       "Bhabi ‘main judge nahi kar rahi’ bolke evidence folder khol leti hai.",
       "Bhabi ka drama level premium hai—free trial mein hi finale dekh liya.",
     ],
-    secretImage: "/images/bhabi/secret.webp",
+    secretImage: `${imagesBase}/bhabi/secret.webp`,
     secretCaption:
       "Bhabi ke liye secret exhibit: approval pending. Image daalo, phir grand reveal.",
     award: {
@@ -384,7 +386,7 @@ export const userSurprises: Record<string, UserSurpriseConfig> = {
       "Piti ka chaos organized hai—bas organization ko kisi ne bataya nahi.",
       "Piti ek chhota sa plan banata hai aur universe ko group chat mein add kar deta hai.",
     ],
-    secretImage: "/images/piti/secret.webp",
+    secretImage: `${imagesBase}/piti/secret.webp`,
     secretCaption:
       "Piti ka secret exhibit chaos-control team ki permission ka wait kar raha hai. Image pending.",
     award: {
@@ -447,7 +449,7 @@ export const userSurprises: Record<string, UserSurpriseConfig> = {
       "Lala ka confidence VIP hai; common sense ko guest list mein abhi add karna hai.",
       "Lala ek story sunati hai aur punchline ko bhi special seating milti hai.",
     ],
-    secretImage: "/images/lala/secret.webp",
+    secretImage: `${imagesBase}/lala/secret.webp`,
     secretCaption:
       "Lala ka secret exhibit velvet rope ke peeche hai. Image upload hote hi VIP reveal.",
     award: {

@@ -38,7 +38,7 @@ const transformationTypes = [
 ] as const;
 
 function imagePath(folder: string, filename: string) {
-  return `/images/${folder}/${filename}.webp`;
+  return `${import.meta.env.BASE_URL}images/${folder}/${filename}.webp`;
 }
 
 function makeMuseum(

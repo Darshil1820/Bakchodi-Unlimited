@@ -4,6 +4,19 @@ import PersonalMuseum from "./components/PersonalMuseum";
 import SurpriseZone from "./components/SurpriseZone";
 import "./App.css";
 
+const deploymentRoot = import.meta.env.BASE_URL.replace(/\/$/, "");
+
+function getRoutePath() {
+  const pathname = window.location.pathname;
+  return deploymentRoot && pathname.startsWith(deploymentRoot)
+    ? pathname.slice(deploymentRoot.length) || "/"
+    : pathname;
+}
+
+function getPageUrl(path: string) {
+  return `${deploymentRoot}${path}` || "/";
+}
+
 function App() {
   const [name, setName] = useState("");
   const [profile, setProfile] = useState<PersonalProfile | null>(null);
@@ -14,15 +27,15 @@ function App() {
   const enteredName = name.trim();
 
   useEffect(() => {
-    if (!profile && window.location.pathname !== "/") {
-      window.history.replaceState({}, "", "/");
+    if (!profile && getRoutePath() !== "/") {
+      window.history.replaceState({}, "", getPageUrl("/"));
     }
 
     const handlePopState = () => {
-      const path = window.location.pathname;
+      const path = getRoutePath();
       if (!profile) {
         setCurrentPage("entry");
-        if (path !== "/") window.history.replaceState({}, "", "/");
+        if (path !== "/") window.history.replaceState({}, "", getPageUrl("/"));
       } else if (path === "/surprise") {
         setCurrentPage("surprise");
       } else if (path === "/personal") {
@@ -49,17 +62,17 @@ function App() {
     setHasError(false);
     setProfile(match);
     setCurrentPage("museum");
-    window.history.pushState({}, "", "/personal");
+    window.history.pushState({}, "", getPageUrl("/personal"));
   };
 
   const handleShowSurprise = () => {
     setCurrentPage("surprise");
-    window.history.pushState({}, "", "/surprise");
+    window.history.pushState({}, "", getPageUrl("/surprise"));
   };
 
   const handleBackToMuseum = () => {
     setCurrentPage("museum");
-    window.history.pushState({}, "", "/personal");
+    window.history.pushState({}, "", getPageUrl("/personal"));
   };
 
   const handleSignOut = () => {
@@ -67,7 +80,7 @@ function App() {
     setName("");
     setHasError(false);
     setCurrentPage("entry");
-    window.history.pushState({}, "", "/");
+    window.history.pushState({}, "", getPageUrl("/"));
   };
 
   return (

@@ -11,6 +11,10 @@ A responsive three-page React website with nickname matching, seven themed museu
 - `npm run build` — type-check and create a production build.
 - `npm run lint` — run Oxlint.
 
+## Deploy to GitHub Pages
+
+The repository includes a GitHub Actions deployment workflow. In the repository's **Settings → Pages**, set the build and deployment source to **GitHub Actions**. Each push to `main` then builds the Vite site with the repository subpath and deploys `dist/`.
+
 ## Personalize the experiences
 
 Edit `src/data/experience.ts` to adjust each person's theme palette, typography, layout identity, and theme labels.
