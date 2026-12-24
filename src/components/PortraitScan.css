@@ -1,0 +1,53 @@
+.portrait-scan {
+  position: relative;
+  width: min(100%, 42vw, 160px);
+  aspect-ratio: 4 / 5;
+  margin: 1.5rem auto 1rem;
+  overflow: hidden;
+  border: 1px solid var(--surprise-frame);
+  border-radius: 12px;
+  outline: 1px solid var(--surprise-line);
+  outline-offset: 4px;
+  color: var(--surprise-accent);
+}
+
+.portrait-scan img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 35%;
+}
+
+.portrait-scan-beam {
+  position: absolute;
+  inset: 50% 0 auto;
+  height: 2px;
+  background: white;
+  box-shadow: 0 0 4px 2px currentColor, 0 0 20px 6px currentColor;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .portrait-scan-beam {
+    animation: portrait-sweep 1.1s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes portrait-sweep {
+  from { top: 4%; }
+  to { top: 96%; }
+}
+
+.portrait-scan-check {
+  position: absolute;
+  bottom: 8px;
+  right: 8px;
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  aspect-ratio: 1;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  background: var(--surprise-panel);
+  font-weight: bold;
+}

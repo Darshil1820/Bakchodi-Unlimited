@@ -271,10 +271,10 @@ export const personalMuseums: Record<string, PersonalMuseumConfig> = {
         },
         {
           id: "other",
-          title: "Wildcard",
+          title: "Third Umpire",
           image: imagePath("bhadve", "other"),
           caption:
-            "Unclassified. The investigator has asked for a second investigator.",
+            "Out bhi khud diya, review bhi khud liya. Ab behas kis se kare?",
         },
       ],
     },
@@ -283,12 +283,12 @@ export const personalMuseums: Record<string, PersonalMuseumConfig> = {
       description:
         "Forecast assembled by the department's least qualified crystal ball.",
       caption:
-        "Likely future: one more meeting about the meeting. Add Bhadve's image to the evidence file.",
+        "Baal safed ho gaye. Abhi bhi dekh raha hai ki ball bat se lagi thi ya pad se.",
     },
     weirdest: {
       heading: "Unexplained Evidence Locker",
       description:
-        "The file is sealed until the most questionable image is submitted.",
+        "Saboot jodte jodte Bhavesh khud evidence board ban gaya.",
       caption:
         "No verdict yet. The evidence itself has requested legal counsel.",
     },
@@ -364,10 +364,10 @@ export const personalMuseums: Record<string, PersonalMuseumConfig> = {
         },
         {
           id: "other",
-          title: "Wildcard",
+          title: "Super CEO",
           image: imagePath("kaluram", "other"),
           caption:
-            "This role did not fit the org chart, so it became the org chart.",
+            "Lift busy thi. Kaluram ne seedha balcony se takeoff kar liya.",
         },
       ],
     },
@@ -375,12 +375,12 @@ export const personalMuseums: Record<string, PersonalMuseumConfig> = {
       heading: "Long-Term Forecast · 2050",
       description: "A forecast for the empire's next strategic resting phase.",
       caption:
-        "Projection: retired CEO, still approving one final deck. Add Kaluram's future portrait.",
+        "2050 mein Kaluram retire ho gaya. ‘Ek last presentation’ abhi bhi baaki hai.",
     },
     weirdest: {
       heading: "Unbudgeted Transformation",
       description:
-        "Finance has approved one weird exhibit, pending image receipt.",
+        "Finance ne pie chart maanga tha. Kaluram khud ban ke aa gaya.",
       caption: "The board has reviewed it. The board needs another meeting.",
     },
   }),
@@ -388,92 +388,92 @@ export const personalMuseums: Record<string, PersonalMuseumConfig> = {
     original: {
       heading: "File 004 · Subject Profile",
       description:
-        "Personal details intentionally left blank. This dossier uses no unverified information.",
+        "Agent 004 has one job. Deliver the black envelope without opening it.",
       caption:
-        "Identity confirmed by entry. Everything else remains classified until provided.",
+        "Naam Abhishek. Mission secret. Smile dekh ke lagta hai lifaafa khol chuka hai.",
     },
     comparison: {
       heading: "Timeline A / Timeline B",
       description:
-        "Two image slots. No assumptions, no leaked personal details.",
+        "Two sightings of Agent 004. One black envelope to account for.",
       items: [
         {
           id: "past",
           title: "Pehle · File A",
           image: imagePath("abhishek", "past"),
           caption:
-            "Archive slot A. Add Abhishek's chosen earlier image and caption.",
+            "Chashma pehen ke party mein ghul mil gaya. Photographer ne phir bhi pakad liya.",
         },
         {
           id: "present",
           title: "Abhi · File B",
           image: imagePath("abhishek", "present"),
           caption:
-            "Archive slot B. Add Abhishek's chosen current image and caption.",
+            "Kurta badal liya. Smile se pehchaan liya.",
         },
       ],
     },
     multiverse: {
       heading: "Seven Unverified Identities",
       description:
-        "Creative transformation files only. No claims about the real person are made.",
+        "Seven fictional cover stories. The agency is still looking for the envelope.",
       items: [
         {
           id: "king",
           title: "Medieval king",
           image: imagePath("abhishek", "king"),
-          caption: "Identity variant A. Fictional costume, facts not included.",
+          caption: "Maharaj ne khud hi chitthi likhi aur khud hi seal kar di.",
         },
         {
           id: "villain",
           title: "Bollywood villain",
           image: imagePath("abhishek", "villain"),
-          caption: "Identity variant B. Dramatic lighting is not evidence.",
+          caption: "Ek button dabaya. Raaz ki jagah spotlight khul gayi.",
         },
         {
           id: "gangster",
           title: "Gangster",
           image: imagePath("abhishek", "gangster"),
-          caption: "Identity variant C. A cinema-only imaginary role.",
+          caption: "Don ka pehla order tha, ‘Ek aur take, yaar.’",
         },
         {
           id: "politician",
           title: "Politician",
           image: imagePath("abhishek", "politician"),
-          caption: "Identity variant D. Manifesto is entirely made up.",
+          caption: "Itne mic lagwa ke bola, ‘Kisi ko batana mat.’",
         },
         {
           id: "alien",
           title: "Alien",
           image: imagePath("abhishek", "alien"),
-          caption: "Identity variant E. No extraterrestrial claims intended.",
+          caption: "Do galaxy paar karke aaya. Order wahi, ek cutting chai.",
         },
         {
           id: "bodybuilder",
           title: "Bodybuilder",
           image: imagePath("abhishek", "bodybuilder"),
-          caption: "Identity variant F. Fictional alternate-universe styling.",
+          caption: "Dumbbell toh uth gaya. File kaun uthayega?",
         },
         {
           id: "other",
-          title: "Unredacted wildcard",
+          title: "The Disappearing Act",
           image: imagePath("abhishek", "other"),
           caption:
-            "Identity variant G. Details available only after an image is supplied.",
+            "Lifaafa gayab kiya. Khargosh ne wapas lauta diya.",
         },
       ],
     },
     future: {
       heading: "Future File · Access Restricted",
       description:
-        "No future personal details are inferred. Add an image and prediction when ready.",
+        "Decades later, the agency finally grants permission to open the envelope.",
       caption:
-        "Forecast withheld. The subject controls what goes into this file.",
+        "Baal safed ho gaye. Lifaafa abhi bhi kaala hai.",
     },
     weirdest: {
-      heading: "Exhibit X · Classification Pending",
-      description: "A placeholder for Abhishek's own chosen image and caption.",
-      caption: "Unknown exhibit. No assumptions logged.",
+      heading: "Exhibit X · Return to Sender",
+      description: "The courier and the delivery are now the same person.",
+      caption: "Agency ne bola lifaafe ke saath aana. Abhishek lifaafa ban ke aa gaya.",
     },
   }),
   "khushi-jain": makeMuseum("bhabi", {

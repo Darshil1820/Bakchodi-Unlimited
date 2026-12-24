@@ -1,0 +1,49 @@
+.award-confetti {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  container-type: size;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.award-confetti i {
+  position: absolute;
+  top: 46%;
+  left: 50%;
+  width: 6px;
+  height: 12px;
+  border-radius: 2px;
+  background: var(--surprise-accent, #ff786d);
+  animation: award-burst 1.8s ease-out both;
+}
+
+.award-confetti i:nth-child(3n) {
+  background: #ffce52;
+}
+
+.award-confetti i:nth-child(3n + 1) {
+  background: #56daca;
+  border-radius: 50%;
+  height: 7px;
+}
+
+@keyframes award-burst {
+  0% {
+    transform: scale(0);
+  }
+  32% {
+    transform: translate(calc(var(--spread) * .8), calc(-1 * var(--rise))) rotate(240deg);
+    animation-timing-function: ease-in;
+  }
+  100% {
+    transform: translate(var(--spread), 55cqh) rotate(720deg);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .award-confetti {
+    display: none;
+  }
+}

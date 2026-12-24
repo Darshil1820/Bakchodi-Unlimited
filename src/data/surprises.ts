@@ -135,7 +135,7 @@ export const userSurprises: Record<string, UserSurpriseConfig> = {
     ],
     secretImage: `${imagesBase}/bhadve/secret.webp`,
     secretCaption:
-      "Bhadve ka classified exhibit abhi sealed hai. Image upload karo, phir inquiry shuru.",
+      "Evidence bag mein aadha samosa mila. Baaki aadhe ka suraag Bhavesh ki daadhi mein tha.",
     award: {
       title: "Official Department of Kalesh",
       description:
@@ -199,7 +199,7 @@ export const userSurprises: Record<string, UserSurpriseConfig> = {
     ],
     secretImage: `${imagesBase}/kaluram/secret.webp`,
     secretCaption:
-      "Kaluram ka secret exhibit board approval ke baad hi dikhaya jayega. Image pending hai.",
+      "Kaluram ke naye board ne pehli meeting mein biscuit ka budget teen guna kar diya.",
     award: {
       title: "2050 Ka Retired CEO",
       description:
@@ -230,7 +230,7 @@ export const userSurprises: Record<string, UserSurpriseConfig> = {
         kicker: "03 / ACCESS LEVEL: SUBJECT ONLY",
         heading: "The Black-Envelope Reveal",
         description:
-          "A separate, configurable file reserved for Abhishek's archive.",
+          "The black envelope just started purring.",
       },
       award: {
         kicker: "04 / AGENCY COMMENDATION",
@@ -262,7 +262,7 @@ export const userSurprises: Record<string, UserSurpriseConfig> = {
     ],
     secretImage: `${imagesBase}/abhishek/secret.webp`,
     secretCaption:
-      "Abhishek ka hidden exhibit: naam secret, image abhi bhi secret. Upload pending.",
+      "Itni security, itna suspense. Andar se nikla Agent Meow, woh bhi bow tie mein.",
     award: {
       title: "Most Mysterious Human Award",
       description:

@@ -964,6 +964,10 @@
   border-radius: 0;
   clip-path: polygon(0 0, calc(100% - 15px) 0, 100% 15px, 100% 100%, 0 100%);
 }
+.museum-bhavesh-joshi .museum-image {
+  aspect-ratio: 3 / 4;
+  min-height: 0;
+}
 .museum-bhavesh-joshi .museum-comparison-grid {
   grid-template-columns: 1fr;
 }
@@ -1071,6 +1075,10 @@
 .museum-mahendra-choudhary .museum-weird-frame {
   border-radius: 3px;
   box-shadow: 0 14px 35px rgba(3, 12, 22, 0.28);
+}
+.museum-mahendra-choudhary .museum-image {
+  aspect-ratio: 3 / 4;
+  min-height: 0;
 }
 .museum-mahendra-choudhary .museum-multiverse-grid {
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -1189,6 +1197,10 @@
 .museum-abhishek .museum-card-image {
   border-radius: 1px;
   border-style: dashed;
+}
+.museum-abhishek .museum-image {
+  aspect-ratio: 3 / 4;
+  min-height: 0;
 }
 .museum-abhishek .museum-comparison-grid {
   grid-template-columns: 1fr;

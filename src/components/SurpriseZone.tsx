@@ -2,6 +2,15 @@ import { useEffect, useRef, useState, type CSSProperties } from "react";
 import type { PersonalProfile } from "../data/users";
 import { userSurprises } from "../data/surprises";
 import { getExperienceDesign } from "../data/experience";
+import { challenges } from "../data/challenges";
+import { getMuseumForProfile } from "../data/museum";
+import PortraitScan from "./PortraitScan";
+import PersonalityQuiz from "./PersonalityQuiz";
+import RoastMachine from "./RoastMachine";
+import MemeMaker from "./MemeMaker";
+import ScratchCard from "./ScratchCard";
+import Celebration from "./Celebration";
+import { saveAward } from "./saveAward";
 import "./SurpriseZone.css";
 
 const scanStages = [
@@ -26,13 +35,18 @@ export default function SurpriseZone({
   const config = userSurprises[profile.id];
   const design = getExperienceDesign(profile);
   const [scanStage, setScanStage] = useState(-1);
-  const [roast, setRoast] = useState("");
-  const [roastRevision, setRoastRevision] = useState(0);
+  const [quiz, setQuiz] = useState("");
+  const [roasted, setRoasted] = useState(false);
   const [secretRevealed, setSecretRevealed] = useState(false);
-  const [secretLoaded, setSecretLoaded] = useState(false);
-  const [secretFailed, setSecretFailed] = useState(false);
-  const roastQueue = useRef<number[]>([]);
-  const lastRoastIndex = useRef<number | null>(null);
+  const [ending, setEnding] = useState("");
+  const [downloadError, setDownloadError] = useState(false);
+  const award = useRef<HTMLElement>(null);
+  const game = challenges[profile.id];
+  const portrait = getMuseumForProfile(profile).original.image;
+
+  useEffect(() => {
+    if (ending) award.current?.focus();
+  }, [ending]);
 
   useEffect(() => {
     if (scanStage < 0 || scanStage >= scanStages.length) return;
@@ -45,31 +59,32 @@ export default function SurpriseZone({
 
   if (!config || !design) return null;
 
-  const generateRoast = () => {
-    if (roastQueue.current.length === 0) {
-      const nextCycle = config.roasts.map((_, index) => index);
-      for (let index = nextCycle.length - 1; index > 0; index -= 1) {
-        const swapIndex = Math.floor(Math.random() * (index + 1));
-        [nextCycle[index], nextCycle[swapIndex]] = [
-          nextCycle[swapIndex],
-          nextCycle[index],
-        ];
-      }
-      if (nextCycle.length > 1 && nextCycle[0] === lastRoastIndex.current) {
-        [nextCycle[0], nextCycle[1]] = [nextCycle[1], nextCycle[0]];
-      }
-      roastQueue.current = nextCycle;
-    }
-
-    const nextIndex = roastQueue.current.shift();
-    if (nextIndex === undefined) return;
-    lastRoastIndex.current = nextIndex;
-    setRoast(config.roasts[nextIndex]);
-    setRoastRevision((revision) => revision + 1);
-  };
-
   const scanComplete = scanStage >= scanStages.length;
   const nickname = profile.firstName;
+  const steps = [
+    { id: "personality-scan", label: "Scan", done: scanComplete },
+    { id: "quiz", label: "Quiz", done: Boolean(quiz) },
+    { id: "roast", label: "Roast", done: roasted },
+    { id: "secret", label: "Reveal", done: secretRevealed },
+  ];
+  const done = steps.filter((step) => step.done).length;
+  const next = steps.find((step) => !step.done);
+
+  async function download() {
+    setDownloadError(false);
+    try {
+      await saveAward({
+        nickname,
+        title: config.award.title,
+        result: quiz,
+        verdict: ending,
+        portrait,
+        design,
+      });
+    } catch {
+      setDownloadError(true);
+    }
+  }
 
   return (
     <section
@@ -102,9 +117,7 @@ export default function SurpriseZone({
           <br />
           <em>shuru hui hai!</em> <b aria-hidden="true">💀</b>
         </h1>
-        <p className="surprise-subtitle">
-          Tujhe laga bach gaya? Bhai, asli bakchodi toh ab shuru hogi.
-        </p>
+        <p className="surprise-subtitle">{game.title}</p>
         <p className="surprise-theme-title">
           <span aria-hidden="true">{design.icon}</span>
           {design.surpriseMood}
@@ -119,9 +132,21 @@ export default function SurpriseZone({
         </a>
       </header>
 
+      <nav className="mission-progress" aria-label="Challenge progress">
+        <strong aria-live="polite">
+          {done} / {steps.length} complete
+        </strong>
+        {steps.map((step) => (
+          <a key={step.id} href={`#${step.id}`} data-done={step.done}>
+            {step.done && "✓ "}
+            {step.label}
+          </a>
+        ))}
+        <a href="#challenge">Finale ↓</a>
+      </nav>
       <div className="surprise-content">
         <section
-          className="surprise-section surprise-reveal"
+          className="surprise-section"
           id="personality-scan"
           aria-labelledby="scan-title"
         >
@@ -139,17 +164,11 @@ export default function SurpriseZone({
                 <i /> FICTIONAL SCAN
               </span>
             </div>
-            <div
-              className={`scanner-visual${scanStage >= 0 && !scanComplete ? " is-scanning" : ""}`}
-              aria-hidden="true"
-            >
-              <div className="scanner-ring scanner-ring-one" />
-              <div className="scanner-ring scanner-ring-two" />
-              <div className="scanner-core">{scanComplete ? "✓" : "✳"}</div>
-              {scanStage >= 0 && !scanComplete && (
-                <div className="scanner-beam" />
-              )}
-            </div>
+            <PortraitScan
+              src={portrait}
+              scanning={scanStage >= 0}
+              complete={scanComplete}
+            />
             <div
               className="scanner-readout"
               aria-live="polite"
@@ -190,17 +209,32 @@ export default function SurpriseZone({
               disabled={scanStage >= 0 && !scanComplete}
             >
               {scanStage < 0
-                ? "Start the fake scan"
+                ? "Start to scannn"
                 : scanComplete
                   ? "Scan phir se kar"
-                  : "System ko jhel..."}{" "}
-              <span aria-hidden="true">↗</span>
+                  : "System ko jhel..."}
             </button>
+          </div>
+          <div id="quiz">
+            <PersonalityQuiz
+              questions={game.questions}
+              results={game.results}
+              onResult={(value) => {
+                setQuiz(value);
+                setEnding("");
+              }}
+            />
+            {quiz && (
+              <a className="mission-next" href="#roast">
+                Choose your roast ↓
+              </a>
+            )}
           </div>
         </section>
 
         <section
-          className="surprise-section surprise-reveal"
+          className="surprise-section"
+          id="roast"
           aria-labelledby="roast-title"
         >
           <div className="surprise-section-heading">
@@ -210,41 +244,23 @@ export default function SurpriseZone({
             <h2 id="roast-title">{config.sections.roast.heading}</h2>
             <p>{config.sections.roast.description}</p>
           </div>
-          <div className="roast-card">
-            <span className="roast-quote-mark" aria-hidden="true">
-              “
-            </span>
-            {!roast && (
-              <p className="roast-placeholder">
-                Teri roast report yahan aayegi. Ready reh.
-              </p>
-            )}
-            {roast && (
-              <p
-                className="roast-output"
-                key={roastRevision}
-                aria-live="polite"
-              >
-                {roast}
-              </p>
-            )}
-            <button
-              className="surprise-button roast-button"
-              type="button"
-              onClick={generateRoast}
-            >
-              Roast Kar Mujhe 😂 <span aria-hidden="true">→</span>
-            </button>
-            <span className="roast-footnote">
-              {roast
-                ? "Naya roast har click pe. Repeat tabhi jab poora set ho jaaye."
-                : "Paanch alag lines. Repeat ka scene baad mein."}
-            </span>
-          </div>
+          <RoastMachine
+            mild={config.roasts}
+            savage={game.savage}
+            nuclear={game.nuclear}
+            onRoast={() => setRoasted(true)}
+          />
+          <MemeMaker profile={profile} />
+          {roasted && (
+            <a className="mission-next" href="#secret">
+              Find the secret ↓
+            </a>
+          )}
         </section>
 
         <section
-          className="surprise-section surprise-reveal"
+          className="surprise-section"
+          id="secret"
           aria-labelledby="secret-title"
         >
           <div className="surprise-section-heading">
@@ -255,44 +271,12 @@ export default function SurpriseZone({
             <p>{config.sections.secret.description}</p>
           </div>
           <div className={`secret-card${secretRevealed ? " is-revealed" : ""}`}>
-            <div className="secret-image-frame">
-              {secretRevealed && !secretFailed ? (
-                <img
-                  src={config.secretImage}
-                  alt={`${nickname}'s secret AI image`}
-                  loading="lazy"
-                  decoding="async"
-                  onLoad={() => setSecretLoaded(true)}
-                  onError={() => setSecretFailed(true)}
-                  className={secretLoaded ? "is-loaded" : ""}
-                />
-              ) : null}
-              {!secretRevealed || secretFailed ? (
-                <div className="secret-placeholder">
-                  <span aria-hidden="true">✦</span>
-                  <strong>
-                    {secretRevealed
-                      ? "Secret image pending"
-                      : "Classified exhibit"}
-                  </strong>
-                  <small>
-                    {secretRevealed
-                      ? `Add ${config.secretImage.split("/").at(-1)} to reveal ${nickname}'s image.`
-                      : "No peeking. Button ka wait kar."}
-                  </small>
-                </div>
-              ) : null}
-              {secretRevealed && !secretLoaded && !secretFailed && (
-                <div className="secret-loading">Secret loading...</div>
-              )}
-              {!secretRevealed && (
-                <div className="secret-veil" aria-hidden="true">
-                  <span>?</span>
-                  <span>?</span>
-                  <span>?</span>
-                </div>
-              )}
-            </div>
+            <ScratchCard
+              src={config.secretImage}
+              nickname={nickname}
+              revealed={secretRevealed}
+              onReveal={() => setSecretRevealed(true)}
+            />
             <div className="secret-copy">
               <span className="secret-stamp">
                 EYES ONLY · {nickname.toUpperCase()}
@@ -300,84 +284,166 @@ export default function SurpriseZone({
               <p>
                 {secretRevealed
                   ? config.secretCaption
-                  : "Ek secret hai tere liye..."}
+                  : "Scratch the card or tap below to reveal your secret."}
               </p>
-              <button
-                type="button"
-                className="surprise-button"
-                onClick={() => setSecretRevealed(true)}
-                disabled={secretRevealed}
-              >
-                {secretRevealed
-                  ? "Raaz khul gaya ✨"
-                  : "Dekhte hain kya hai 👀"}
-              </button>
+              {secretRevealed ? (
+                <a className="mission-next" href="#challenge">
+                  Final challenge ↓
+                </a>
+              ) : (
+                <button
+                  type="button"
+                  className="surprise-button"
+                  onClick={() => setSecretRevealed(true)}
+                >
+                  Reveal secret
+                </button>
+              )}
             </div>
           </div>
         </section>
 
         <section
-          className="surprise-section surprise-reveal"
-          aria-labelledby="award-title"
+          className="surprise-section"
+          id="challenge"
+          aria-labelledby="challenge-title"
         >
           <div className="surprise-section-heading">
             <span className="surprise-index">
-              {config.sections.award.kicker}
+              {ending ? config.sections.award.kicker : "04 / FINAL CHALLENGE"}
             </span>
-            <h2 id="award-title">{config.sections.award.heading}</h2>
-            <p>{config.sections.award.description}</p>
+            <h2 id="challenge-title" tabIndex={-1}>
+              {ending ? config.sections.award.heading : game.title}
+            </h2>
           </div>
-          <article className="award-certificate">
-            <div className="award-corner award-corner-top" aria-hidden="true">
-              ✳
+          {!ending ? (
+            <div className="challenge-panel">
+              {next ? (
+                <>
+                  <p>
+                    {done} / {steps.length} complete. Finish the remaining
+                    activities to unlock your award.
+                  </p>
+                  <a className="surprise-button" href={`#${next.id}`}>
+                    Next · {next.label} ↑
+                  </a>
+                </>
+              ) : (
+                <>
+                  <p>{game.challenge}</p>
+                  <div className="quiz-choices">
+                    {game.choices.map(([action, outcome]) => (
+                      <button
+                        type="button"
+                        key={action}
+                        onClick={() => setEnding(outcome)}
+                      >
+                        {action}
+                      </button>
+                    ))}
+                  </div>
+                </>
+              )}
             </div>
-            <div
-              className="award-corner award-corner-bottom"
-              aria-hidden="true"
-            >
-              ✳
-            </div>
-            <div className="award-seal" aria-hidden="true">
-              🏆
-            </div>
-            <span className="award-overline">
-              BAKCHODI UNLIMITED · HONORARY CITATION
-            </span>
-            <p className="award-presented">
-              This certificate is proudly presented to
-            </p>
-            <h3>{nickname}</h3>
-            <span className="award-recipient-rule" />
-            <p className="award-title-label">For outstanding excellence in</p>
-            <strong className="award-name">{config.award.title}</strong>
-            <p className="award-description">{config.award.description}</p>
-            <div className="award-signature">
-              <span>THE COMPLETELY UNOFFICIAL JURY</span>
-              <span>
-                Stamp of bakchodi <b aria-hidden="true">✳</b>
-              </span>
-            </div>
-          </article>
+          ) : (
+            <>
+              <article
+                ref={award}
+                tabIndex={-1}
+                className="award-certificate"
+                aria-label={config.award.title}
+              >
+                <Celebration />
+                <div
+                  className="award-corner award-corner-top"
+                  aria-hidden="true"
+                >
+                  ✳
+                </div>
+                <div
+                  className="award-corner award-corner-bottom"
+                  aria-hidden="true"
+                >
+                  ✳
+                </div>
+                <div className="award-seal" aria-hidden="true">
+                  🏆
+                </div>
+                <span className="award-overline">
+                  BAKCHODI UNLIMITED · HONORARY CITATION
+                </span>
+                <p className="award-presented">
+                  This certificate is proudly presented to
+                </p>
+                <h3>{nickname}</h3>
+                <span className="award-recipient-rule" />
+                <p className="award-title-label">
+                  For outstanding excellence in
+                </p>
+                <strong className="award-name">{config.award.title}</strong>
+                <p className="award-description">{config.award.description}</p>
+                <strong>{quiz}</strong>
+                <p>{ending}</p>
+                <div className="award-signature">
+                  <span>THE COMPLETELY UNOFFICIAL JURY</span>
+                  <span>
+                    Stamp of bakchodi <b aria-hidden="true">✳</b>
+                  </span>
+                </div>
+              </article>
+              <div className="award-actions">
+                <button
+                  type="button"
+                  className="surprise-button"
+                  onClick={download}
+                >
+                  Save award · PNG
+                </button>
+                <button
+                  type="button"
+                  className="mission-retry"
+                  onClick={() => {
+                    setEnding("");
+                    setDownloadError(false);
+                    document.getElementById("challenge-title")?.focus();
+                  }}
+                >
+                  Try another ending
+                </button>
+              </div>
+              {downloadError && (
+                <p role="alert">
+                  Download failed. Please retry or take a screenshot.
+                </p>
+              )}
+            </>
+          )}
         </section>
 
-        <section
-          className="surprise-section surprise-verdict surprise-reveal"
-          aria-labelledby="verdict-title"
-        >
-          <span className="surprise-index">
-            {config.sections.verdict.kicker}
-          </span>
-          <div className="verdict-clapper" aria-hidden="true">
-            <span>FINAL CUT</span>
-            <b>✳</b>
-          </div>
-          <h2 id="verdict-title">{config.sections.verdict.heading}</h2>
-          <p className="verdict-nickname">
-            {config.sections.verdict.description}
-          </p>
-          <p className="verdict-main">{config.verdict.message}</p>
-          <p className="verdict-encore">{config.verdict.encore}</p>
-        </section>
+        {ending && (
+          <section
+            className="surprise-section surprise-verdict"
+            aria-labelledby="verdict-title"
+          >
+            <span className="surprise-index">
+              {config.sections.verdict.kicker}
+            </span>
+            <div className="verdict-clapper" aria-hidden="true">
+              <span>FINAL CUT</span>
+              <b>✳</b>
+            </div>
+            <h2 id="verdict-title">{config.sections.verdict.heading}</h2>
+            <p className="verdict-nickname">
+              {config.sections.verdict.description}
+            </p>
+            <p className="verdict-main">{config.verdict.message}</p>
+            <p className="verdict-encore">{config.verdict.encore}</p>
+            <div className="friend-note">
+              <span className="surprise-index">ROAST OVER · DIL SE</span>
+              <p>{game.friendship}</p>
+            </div>
+          </section>
+        )}
       </div>
 
       <nav className="surprise-navigation" aria-label="Experience navigation">
@@ -386,7 +452,9 @@ export default function SurpriseZone({
           className="surprise-nav-button surprise-nav-secondary"
           onClick={onBackToMuseum}
         >
-          <span aria-hidden="true">←</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20 12H4m7-7-7 7 7 7" />
+          </svg>
           <span>
             <small>PAGE 02</small>Back to the museum
           </span>
@@ -402,7 +470,9 @@ export default function SurpriseZone({
           <span>
             <small>START OVER</small>Wapas entry gate pe
           </span>
-          <span aria-hidden="true">↺</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 4v6h6M3 10a9 9 0 1 1 2 8" />
+          </svg>
         </button>
       </nav>
     </section>
