@@ -1,4 +1,4 @@
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useLayoutEffect, useState, type FormEvent } from "react";
 import { findProfileByFirstName, type PersonalProfile } from "./data/users";
 import PersonalMuseum from "./components/PersonalMuseum";
 import SurpriseZone from "./components/SurpriseZone";
@@ -25,6 +25,18 @@ function App() {
   >("entry");
   const [hasError, setHasError] = useState(false);
   const enteredName = name.trim();
+
+  useEffect(() => {
+    const previousScrollRestoration = window.history.scrollRestoration;
+    window.history.scrollRestoration = "manual";
+    return () => {
+      window.history.scrollRestoration = previousScrollRestoration;
+    };
+  }, []);
+
+  useLayoutEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: "auto" });
+  }, [currentPage, profile]);
 
   useEffect(() => {
     if (!profile && getRoutePath() !== "/") {

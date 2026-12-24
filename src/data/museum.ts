@@ -116,7 +116,7 @@ export const personalMuseums: Record<string, PersonalMuseumConfig> = {
   "pradeep-bula": makeMuseum("paru", {
     original: {
       description:
-        "The royal court's official portrait. The throne is ready; the portrait awaits its upload.",
+        "The royal court's official portrait. The throne is ready, and Maharaj Paru has arrived.",
       caption:
         "Maharaj Paru has arrived. The court is pretending this was on the schedule.",
     },
