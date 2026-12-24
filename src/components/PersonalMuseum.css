@@ -1273,6 +1273,10 @@
 .museum-khushi-jain .museum-card-image {
   border: 1px solid #d5b9c5;
 }
+.museum-khushi-jain .museum-image {
+  aspect-ratio: 3 / 4;
+  min-height: 0;
+}
 .museum-khushi-jain .museum-image-label {
   border-radius: 2rem;
   color: #704461;
@@ -1409,6 +1413,10 @@
   border: 1px dashed #8ca75a;
   border-radius: 12px;
   box-shadow: 0 0 30px rgba(169, 255, 74, 0.07);
+}
+.museum-piti-jain .museum-image {
+  aspect-ratio: 3 / 4;
+  min-height: 0;
 }
 .museum-piti-jain .museum-card-image {
   border-radius: 10px 2px 10px 2px;
@@ -1547,11 +1555,9 @@
 .museum-deepika-agrawal .museum-section:nth-child(2) .museum-comparison-grid {
   grid-template-columns: 1fr;
 }
-.museum-deepika-agrawal
-  .museum-section:nth-child(5)
-  .museum-weird-frame
-  .museum-image {
-  min-height: 360px;
+.museum-deepika-agrawal .museum-image {
+  aspect-ratio: 3 / 4;
+  min-height: 0;
 }
 .app-shell.profile-deepika-agrawal .topbar,
 .app-shell.profile-deepika-agrawal .site-footer {

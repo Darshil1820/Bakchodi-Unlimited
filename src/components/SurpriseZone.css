@@ -1521,6 +1521,10 @@
     inset 0 0 0 5px rgba(255, 248, 246, 0.8),
     0 16px 40px rgba(104, 49, 78, 0.08);
 }
+.surprise-khushi-jain .secret-image-frame {
+  aspect-ratio: 3 / 4;
+  min-height: 0;
+}
 .surprise-khushi-jain .award-seal {
   border-color: #c8a667;
   background: #f5e8eb;
@@ -1647,6 +1651,10 @@
 .surprise-piti-jain .surprise-section-heading p {
   margin-left: 0;
 }
+.surprise-piti-jain .secret-image-frame {
+  aspect-ratio: 3 / 4;
+  min-height: 0;
+}
 .surprise-piti-jain .scanner-card,
 .surprise-piti-jain .roast-card,
 .surprise-piti-jain .secret-card,
@@ -1755,6 +1763,10 @@
   .surprise-section-heading
   p {
   margin-right: 0;
+}
+.surprise-deepika-agrawal .secret-image-frame {
+  aspect-ratio: 3 / 4;
+  min-height: 0;
 }
 .surprise-deepika-agrawal .scanner-card,
 .surprise-deepika-agrawal .roast-card,

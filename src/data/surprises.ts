@@ -71,7 +71,7 @@ export const userSurprises: Record<string, UserSurpriseConfig> = {
     ],
     secretImage: `${imagesBase}/paru/secret.webp`,
     secretCaption:
-      "Paru ka secret exhibit: confidence ka director's cut. Image yahan upload hote hi raaz khul jayega.",
+      "Fluffy pink robe aur cucumber mask mein Paru spa kar raha tha. Aankh khuli toh nanhi si rubber duck crown pehen ke raaj kar rahi thi.",
     award: {
       title: "Lifetime Achievement in Bakchodi",
       description:
@@ -325,7 +325,7 @@ export const userSurprises: Record<string, UserSurpriseConfig> = {
     ],
     secretImage: `${imagesBase}/bhabi/secret.webp`,
     secretCaption:
-      "Bhabi ke liye secret exhibit: approval pending. Image daalo, phir grand reveal.",
+      "Parde ke peeche royal meeting chal rahi thi. Agenda? Ek aur plate pani puri, extra teekha.",
     award: {
       title: "Supreme Authority of Drama",
       description:
@@ -388,7 +388,7 @@ export const userSurprises: Record<string, UserSurpriseConfig> = {
     ],
     secretImage: `${imagesBase}/piti/secret.webp`,
     secretCaption:
-      "Piti ka secret exhibit chaos-control team ki permission ka wait kar raha hai. Image pending.",
+      "Raat ke do baje lab se awaaz aayi. Piti apne do naye assistants ko chai mein biscuit dubona sikha rahi thi.",
     award: {
       title: "Certified Chaos Machine",
       description:
@@ -451,7 +451,7 @@ export const userSurprises: Record<string, UserSurpriseConfig> = {
     ],
     secretImage: `${imagesBase}/lala/secret.webp`,
     secretCaption:
-      "Lala ka secret exhibit velvet rope ke peeche hai. Image upload hote hi VIP reveal.",
+      "Lala ki secret meeting ka faisla aa gaya. Doodh double, aur sofa ab billiyon ka.",
     award: {
       title: "Underworld Business Excellence Award",
       description:

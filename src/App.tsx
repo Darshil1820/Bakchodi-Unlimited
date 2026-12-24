@@ -35,7 +35,11 @@ function App() {
   }, []);
 
   useLayoutEffect(() => {
-    window.scrollTo({ top: 0, left: 0, behavior: "auto" });
+    const resetScroll = () => window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+    resetScroll();
+    // Mobile browsers can reposition the viewport after the form disappears.
+    const frame = requestAnimationFrame(resetScroll);
+    return () => cancelAnimationFrame(frame);
   }, [currentPage, profile]);
 
   useEffect(() => {
@@ -71,6 +75,7 @@ function App() {
       return;
     }
 
+    event.currentTarget.querySelector<HTMLElement>(":focus")?.blur();
     setHasError(false);
     setProfile(match);
     setCurrentPage("museum");

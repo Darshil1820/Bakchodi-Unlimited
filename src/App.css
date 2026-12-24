@@ -8,7 +8,8 @@
   display: flex;
   min-height: 100svh;
   flex-direction: column;
-  overflow: hidden;
+  overflow: clip;
+  overflow-anchor: none;
   background: #f7f6ef;
   color: var(--ink);
 }
@@ -61,7 +62,7 @@
   display: inline-flex;
   align-items: center;
   gap: 0.65rem;
-  color: var(--ink);
+  color: inherit;
   font-family: var(--sans);
   font-size: 0.9rem;
   font-weight: 600;
@@ -85,7 +86,7 @@
   transform: rotate(45deg);
 }
 .topbar-note {
-  color: #898b80;
+  color: inherit;
   font-size: 0.7rem;
   letter-spacing: 0.04em;
 }

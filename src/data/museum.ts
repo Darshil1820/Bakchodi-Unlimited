@@ -181,22 +181,22 @@ export const personalMuseums: Record<string, PersonalMuseumConfig> = {
         },
         {
           id: "other",
-          title: "Wildcard",
+          title: "DJ Maharaj",
           image: imagePath("paru", "other"),
-          caption: "The court scribe has officially run out of explanations.",
+          caption: "Darbaar ne insaaf maanga. DJ Paru ne bass badha diya.",
         },
       ],
     },
     future: {
       description:
-        "A royal forecast, pending delivery from the future archive.",
+        "Umar badh gayi, par Maharaj Paru ki smile ab bhi wahi hai.",
       caption:
-        "Prediction: the crown gets its own crown. Add Paru's future portrait to reveal more.",
+        "Paru ne waaris maanga tha. Darbaar ne crown ke upar ek nanha sa crown rakh diya.",
     },
     weirdest: {
       description:
-        "The court's most baffling evidence is awaiting its ceremonial frame.",
-      caption: "The royal court requests one minute to process this exhibit.",
+        "Maharaj Paru ab shahi mor ban gaye hain.",
+      caption: "Darbaar mein kisi ne ‘once more’ bola. Paru ne bas ‘mor’ suna.",
     },
   }),
   "bhavesh-joshi": makeMuseum("bhadve", {
@@ -480,7 +480,7 @@ export const personalMuseums: Record<string, PersonalMuseumConfig> = {
     original: {
       heading: "The Palace Portrait",
       description:
-        "A grand portrait space reserved for Bhabi's royal entrance.",
+        "Bhabi ne bas parda hataya. Orchestra ne poora concert shuru kar diya.",
       caption:
         "The palace doors opened. The orchestra is still finding the right dramatic key.",
     },
@@ -511,7 +511,7 @@ export const personalMuseums: Record<string, PersonalMuseumConfig> = {
       items: [
         {
           id: "king",
-          title: "Medieval king",
+          title: "Medieval Queen",
           image: imagePath("bhabi", "king"),
           caption: "The crown was adjusted three times for the entrance.",
         },
@@ -548,10 +548,9 @@ export const personalMuseums: Record<string, PersonalMuseumConfig> = {
         },
         {
           id: "other",
-          title: "Wildcard",
+          title: "Madam Director",
           image: imagePath("bhabi", "other"),
-          caption:
-            "The palace archivist has labelled this ‘unexpectedly iconic’.",
+          caption: "Bhabi ne ‘cut’ bola. Poora darbaar chup ho gaya.",
         },
       ],
     },
@@ -560,12 +559,12 @@ export const personalMuseums: Record<string, PersonalMuseumConfig> = {
       description:
         "A cinematic forecast from the palace's highly dramatic astrologer.",
       caption:
-        "Prediction: the next season gets a bigger chandelier. Add Bhabi's future portrait.",
+        "Jhoomar aur bada ho gaya. Spotlight ab bhi Bhabi pe hai.",
     },
     weirdest: {
       heading: "The Palace's Most Dramatic Exhibit",
       description:
-        "The royal gallery is holding one frame for an especially surprising reveal.",
+        "Darbaar ne phool barsane ko kaha tha. Bhabi khud kamal ban gayi.",
       caption:
         "The queen has seen it. The court is still recovering from the entrance.",
     },
@@ -574,7 +573,7 @@ export const personalMuseums: Record<string, PersonalMuseumConfig> = {
     original: {
       heading: "Specimen P-06: Baseline",
       description:
-        "Lab staff are standing by. Baseline image is not yet in the specimen cabinet.",
+        "Piti ko ek atom diya tha. Ab woh uske haath pe dance kar raha hai.",
       caption:
         "Baseline recorded. The lab insists this is a controlled environment.",
     },
@@ -587,7 +586,7 @@ export const personalMuseums: Record<string, PersonalMuseumConfig> = {
           id: "past",
           title: "Pehle · Control Group",
           image: imagePath("piti", "past"),
-          caption: "Control sample. Chaos levels: pending measurement.",
+          caption: "Sirf ek bubble tha. Sabko laga experiment control mein hai.",
         },
         {
           id: "present",
@@ -604,7 +603,7 @@ export const personalMuseums: Record<string, PersonalMuseumConfig> = {
       items: [
         {
           id: "king",
-          title: "Medieval king",
+          title: "Medieval Queen",
           image: imagePath("piti", "king"),
           caption: "Experiment K: crown stability exceeded expectations.",
         },
@@ -640,7 +639,7 @@ export const personalMuseums: Record<string, PersonalMuseumConfig> = {
         },
         {
           id: "other",
-          title: "Unknown variable",
+          title: "Robot Inventor",
           image: imagePath("piti", "other"),
           caption: "Experiment ?: the result has started another experiment.",
         },
@@ -651,12 +650,12 @@ export const personalMuseums: Record<string, PersonalMuseumConfig> = {
       description:
         "The lab's predictive machine is making a suspicious humming noise.",
       caption:
-        "Prediction: one idea becomes seven tabs. Add Piti's future specimen image.",
+        "Piti ka ek idea, saat screens. Aur chai kis screen pe order ki thi?",
     },
     weirdest: {
       heading: "Anomaly X: Please Do Not Shake",
       description:
-        "A containment frame is ready for the lab's strangest result.",
+        "Piti ne bola thodi jelly banana. Machine ne Piti ko hi jelly bana diya.",
       caption: "The anomaly is harmless. The lab coat has filed a complaint.",
     },
   }),
@@ -665,7 +664,7 @@ export const personalMuseums: Record<string, PersonalMuseumConfig> = {
       heading: "The Boss's Portrait Room",
       description: "An emerald-lit frame for Lala's private archive portrait.",
       caption:
-        "The room is ready. The portrait arrives on a strictly need-to-know basis.",
+        "Lala ne bola casual photo chahiye. Team ne poora cinema book kar liya.",
     },
     comparison: {
       heading: "Then / Current Operations",
@@ -693,7 +692,7 @@ export const personalMuseums: Record<string, PersonalMuseumConfig> = {
       items: [
         {
           id: "king",
-          title: "Medieval king",
+          title: "Medieval Empress",
           image: imagePath("lala", "king"),
           caption: "The throne room has a strict no-flash photography policy.",
         },
@@ -730,10 +729,10 @@ export const personalMuseums: Record<string, PersonalMuseumConfig> = {
         },
         {
           id: "other",
-          title: "Wildcard",
+          title: "The Vanishing Act",
           image: imagePath("lala", "other"),
           caption:
-            "The director says this scene needs one more dramatic pause.",
+            "Topi se khargosh nikla. Bill aaya toh Lala khud gayab.",
         },
       ],
     },
@@ -741,14 +740,14 @@ export const personalMuseums: Record<string, PersonalMuseumConfig> = {
       heading: "Empire Forecast: Classified",
       description: "The future reel is encrypted in emerald and gold.",
       caption:
-        "Projection: the boss gets a bigger screen. Add Lala's own future image to decode it.",
+        "Screen sheher jitni badi ho gayi. Remote ab bhi Lala ke paas hai.",
     },
     weirdest: {
       heading: "The Unaccounted-for Exhibit",
       description:
         "A velvet-rope frame for the empire's strangest cinematic moment.",
       caption:
-        "The crew has seen the frame. The crew has agreed not to discuss it.",
+        "Combo mein movie aur popcorn maanga tha. Lala dono ban gayi.",
     },
   }),
 };
